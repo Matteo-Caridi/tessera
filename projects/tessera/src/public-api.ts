@@ -2,6 +2,7 @@
  * Public API of Tessera.
  */
 export * from './lib/button/button';
+export * from './lib/table/table';
 export * from './lib/tabs/tabs';
 export * from './lib/text-field/text-field';
 export * from './lib/checkbox/checkbox';

@@ -11,6 +11,7 @@ I started it to collect the patterns I keep rebuilding at work, done properly: k
 | Component | Built on | Notes |
 | --- | --- | --- |
 | Button | native `<button>` or `<a>` | Four variants, two sizes, a loading state that stays focusable and ignores repeated clicks |
+| Table | native `<table>` | Caption, sortable columns with `aria-sort`, natural sort (INV-2 before INV-10), custom cell format, pagination, empty state, sort and page changes announced |
 | Tabs | ARIA tabs pattern | Roving tabindex, arrows, Home/End, disabled tabs skipped, content rendered only for the selected tab |
 | Text field | native `<input>` | Visible label, hint and error wired with `aria-describedby`; works with `[(value)]` and reactive forms |
 | Checkbox | native `<input type="checkbox">` | Label, description, error, indeterminate state for "select all"; reactive forms |
@@ -20,7 +21,7 @@ I started it to collect the patterns I keep rebuilding at work, done properly: k
 | Dialog | native `<dialog>` | Focus trap, inert page, Escape and focus return come from the browser |
 | Toast | live regions | Errors interrupt, confirmations wait; pause on hover or focus; optional single action such as Undo |
 
-Coming next: data table.
+Coming next: date picker, tooltip, card.
 
 ## Usage
 

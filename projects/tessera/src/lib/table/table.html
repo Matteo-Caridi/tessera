@@ -1,0 +1,52 @@
+<div class="tes-table__scroll" tabindex="0" role="region" [attr.aria-label]="caption()">
+  <table class="tes-table__table">
+    <caption class="tes-table__caption">{{ caption() }}</caption>
+    <thead>
+      <tr>
+        @for (column of columns(); track column.key) {
+          <th
+            scope="col"
+            class="tes-table__th"
+            [class.tes-table__cell--end]="column.align === 'end'"
+            [attr.aria-sort]="ariaSort(column)"
+          >
+            @if (column.sortable) {
+              <button type="button" class="tes-table__sort" (click)="toggleSort(column)">
+                {{ column.header }}
+                <svg class="tes-table__sort-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                  <path class="tes-table__arrow-up" d="M8 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path class="tes-table__arrow-down" d="M8 14l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            } @else {
+              {{ column.header }}
+            }
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of visible(); track $index) {
+        <tr class="tes-table__row">
+          @for (column of columns(); track column.key) {
+            <td class="tes-table__td" [class.tes-table__cell--end]="column.align === 'end'">{{ cell(row, column) }}</td>
+          }
+        </tr>
+      } @empty {
+        <tr>
+          <td class="tes-table__empty" [attr.colspan]="columns().length">{{ emptyText() }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+@if (pageCount() > 1) {
+  <nav class="tes-table__pagination" [attr.aria-label]="'Pages of ' + caption()">
+    <span class="tes-table__range">{{ range() }}</span>
+    <button type="button" class="tes-table__page" [disabled]="page() === 0" (click)="goTo(page() - 1)">Previous</button>
+    <span class="tes-table__page-number">Page {{ page() + 1 }} of {{ pageCount() }}</span>
+    <button type="button" class="tes-table__page" [disabled]="page() === pageCount() - 1" (click)="goTo(page() + 1)">Next</button>
+  </nav>
+}
+<p class="tes-table__live" aria-live="polite">{{ announcement() }}</p>
