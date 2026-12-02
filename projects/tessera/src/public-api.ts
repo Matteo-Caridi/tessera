@@ -4,6 +4,7 @@
 export * from './lib/button/button';
 export * from './lib/text-field/text-field';
 export * from './lib/checkbox/checkbox';
+export * from './lib/radio-group/radio-group';
 export * from './lib/select/select';
 export * from './lib/switch/switch';
 export * from './lib/dialog/dialog';

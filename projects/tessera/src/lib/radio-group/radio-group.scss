@@ -1,0 +1,122 @@
+@use '../../styles/focus';
+
+:host {
+  display: block;
+  color: var(--tes-color-text);
+}
+
+.tes-radio-group__fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tes-space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+.tes-radio-group__legend {
+  margin-bottom: var(--tes-space-1);
+  padding: 0;
+  font-weight: var(--tes-font-weight-medium);
+}
+
+.tes-radio-group__required {
+  margin-inline-start: var(--tes-space-1);
+  color: var(--tes-color-danger);
+}
+
+.tes-radio-group__hint,
+.tes-radio-group__error {
+  margin: 0;
+  font-size: var(--tes-font-size-sm);
+}
+
+.tes-radio-group__hint {
+  color: var(--tes-color-text-muted);
+}
+
+.tes-radio-group__error {
+  color: var(--tes-color-danger);
+}
+
+.tes-radio-group__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--tes-space-3);
+  min-height: var(--tes-size-control);
+}
+
+.tes-radio-group__input {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.75rem 0 0;
+  border: 2px solid var(--tes-color-border-strong);
+  border-radius: 50%;
+  background: var(--tes-color-surface);
+  cursor: pointer;
+
+  &::before {
+    content: '';
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--tes-color-accent);
+    transform: scale(0);
+    transition: transform var(--tes-duration-fast) var(--tes-easing-standard);
+  }
+
+  &:checked {
+    border-color: var(--tes-color-accent);
+
+    &::before {
+      transform: scale(1);
+    }
+  }
+
+  &:focus-visible {
+    @include focus.ring;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+
+    + .tes-radio-group__label {
+      color: var(--tes-color-text-muted);
+      cursor: not-allowed;
+    }
+  }
+}
+
+.tes-radio-group__label {
+  display: flex;
+  flex-direction: column;
+  padding: var(--tes-space-2) 0;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.tes-radio-group__description {
+  color: var(--tes-color-text-muted);
+  font-size: var(--tes-font-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tes-radio-group__input::before {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .tes-radio-group__input::before {
+    background: CanvasText;
+  }
+}

@@ -1,0 +1,41 @@
+<fieldset
+  class="tes-radio-group__fieldset"
+  [disabled]="isDisabled()"
+  [attr.aria-describedby]="describedBy()"
+  [attr.aria-invalid]="error() ? true : null"
+>
+  <legend class="tes-radio-group__legend">
+    {{ legend() }}
+    @if (required()) {
+      <span class="tes-radio-group__required" aria-hidden="true">*</span>
+    }
+  </legend>
+  @if (hint()) {
+    <p class="tes-radio-group__hint" [id]="name + '-hint'">{{ hint() }}</p>
+  }
+  @for (option of options(); track option.value; let i = $index) {
+    <div class="tes-radio-group__item">
+      <input
+        type="radio"
+        class="tes-radio-group__input"
+        [id]="name + '-' + i"
+        [name]="name"
+        [checked]="option.value === value()"
+        [disabled]="option.disabled"
+        [required]="required()"
+        [attr.aria-describedby]="option.description ? name + '-' + i + '-description' : null"
+        (change)="select(option)"
+        (blur)="onTouched()"
+      />
+      <label class="tes-radio-group__label" [for]="name + '-' + i">
+        {{ option.label }}
+        @if (option.description) {
+          <span class="tes-radio-group__description" [id]="name + '-' + i + '-description'">{{ option.description }}</span>
+        }
+      </label>
+    </div>
+  }
+  @if (error()) {
+    <p class="tes-radio-group__error" [id]="name + '-error'" role="alert">{{ error() }}</p>
+  }
+</fieldset>

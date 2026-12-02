@@ -13,12 +13,13 @@ I started it to collect the patterns I keep rebuilding at work, done properly: k
 | Button | native `<button>` or `<a>` | Four variants, two sizes, a loading state that stays focusable and ignores repeated clicks |
 | Text field | native `<input>` | Visible label, hint and error wired with `aria-describedby`; works with `[(value)]` and reactive forms |
 | Checkbox | native `<input type="checkbox">` | Label, description, error, indeterminate state for "select all"; reactive forms |
+| Radio group | native radios in a `<fieldset>` | Legend, per-option description, disabled options skipped by the arrow keys; reactive forms |
 | Select | ARIA 1.2 combobox | Type to filter (ignores case and accents), arrows, Home/End, Enter, Escape; disabled options; empty state; reactive forms |
 | Switch | `role="switch"` | For settings that apply immediately; optional description; reactive forms |
 | Dialog | native `<dialog>` | Focus trap, inert page, Escape and focus return come from the browser |
 | Toast | live regions | Errors interrupt, confirmations wait; pause on hover or focus; optional single action such as Undo |
 
-Coming next: radio group, tabs, data table.
+Coming next: tabs, data table.
 
 ## Usage
 
