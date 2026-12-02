@@ -4,7 +4,7 @@ Accessible Angular components built on design tokens, Signals and standalone com
 
 [Storybook](https://matteo-caridi.github.io/tessera/) · [Source](https://github.com/Matteo-Caridi/tessera)
 
-Each component is a small, finished piece: usable with the keyboard alone, announced correctly by screen readers, readable in light and dark mode (WCAG 2.2 AA contrast, checked by a test), and respectful of reduced motion and Windows high contrast mode.
+I started it to collect the patterns I keep rebuilding at work, done properly: keyboard support, screen reader labels, light and dark themes with AA contrast (checked in CI), reduced motion.
 
 ## Components
 
@@ -16,7 +16,7 @@ Each component is a small, finished piece: usable with the keyboard alone, annou
 | Dialog | native `<dialog>` | Focus trap, inert page, Escape and focus return come from the browser |
 | Toast | live regions | Errors interrupt, confirmations wait; pause on hover or focus; optional single action such as Undo |
 
-Next: checkbox, select with search, tabs, data table with sorting and pagination, date picker.
+Coming next: checkbox, select with search, tabs, data table.
 
 ## Usage
 
@@ -52,13 +52,13 @@ There are two layers. Primitives are the raw palette, named after mosaic materia
 - a component reads a primitive colour directly;
 - a text colour falls below 4.5:1, or an outline or focus ring below 3:1, against its background in either theme.
 
-## Decisions
+## Notes
 
-- **Native elements first.** The button is a `<button>` with an attribute selector, so forms, links and keyboard behaviour work as the platform intends. The dialog uses `<dialog>` and `showModal()` instead of a custom overlay with a hand-made focus trap.
-- **Loading is not disabled.** A disabled button loses focus and disappears for screen reader users at the moment they are waiting for feedback. The loading button stays focusable, sets `aria-busy` and blocks clicks in the capture phase, before any handler the application binds.
-- **Labels are always visible.** Placeholders disappear while typing and often fail contrast; they are only used for examples.
-- **Toasts never steal focus** and close only after enough time to read them (5 seconds, 10 with an action), paused while the pointer or focus is on them. Errors use an assertive live region; everything else is polite.
-- **Touch targets of at least 44 × 44 px** for every control, including the small icon buttons inside dialogs and toasts.
+- Native elements where possible: `<button>` with an attribute selector, `<dialog>` with `showModal()`. Less code, and focus handling comes for free.
+- A loading button is not `disabled`: it keeps focus and sets `aria-busy`, clicks are blocked in the capture phase.
+- Labels are always visible, placeholders are only examples.
+- Toasts don't steal focus and pause on hover/focus. Errors go in an `alert` region, the rest in `status`.
+- Controls are at least 44px high.
 
 ## Development
 

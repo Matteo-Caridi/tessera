@@ -5,9 +5,8 @@ export type ToastTone = 'neutral' | 'success' | 'warning' | 'danger';
 export interface ToastOptions {
   message: string;
   tone?: ToastTone;
-  /** Optional single action, such as "Undo". */
   action?: { label: string; run: () => void };
-  /** Milliseconds before closing. Defaults to 5 s, or 10 s when there is an action. */
+  /** ms, default 5000 (10000 with an action) */
   duration?: number;
 }
 
@@ -16,14 +15,6 @@ export interface Toast extends Required<Pick<ToastOptions, 'message' | 'tone' | 
   action?: ToastOptions['action'];
 }
 
-/**
- * Short confirmations that do not interrupt the user. Add `<tes-toaster />`
- * once, near the root of the application, then:
- *
- * ```ts
- * toasts.show({ message: 'Project archived', action: { label: 'Undo', run: () => restore() } });
- * ```
- */
 @Injectable({ providedIn: 'root' })
 export class ToastService {
   private nextId = 0;
@@ -39,7 +30,7 @@ export class ToastService {
       action: options.action,
       duration: options.duration ?? (options.action ? 10_000 : 5_000),
     };
-    // At most three on screen: older ones make room.
+    // max 3 on screen
     this.items.update((list) => [...list, toast].slice(-3));
     this.schedule(toast);
     return toast.id;
@@ -51,7 +42,7 @@ export class ToastService {
     this.items.update((list) => list.filter((t) => t.id !== id));
   }
 
-  /** Stops every timer while the pointer or focus is on the toasts, so nothing closes mid-read. */
+  // called on hover/focus so a toast doesn't disappear while someone reads it
   pause(): void {
     for (const timer of this.timers.values()) clearTimeout(timer);
     this.timers.clear();

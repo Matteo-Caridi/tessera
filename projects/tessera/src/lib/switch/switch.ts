@@ -11,14 +11,7 @@ import {
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { uniqueId } from '../shared/id';
 
-/**
- * An on/off setting that applies immediately. For choices confirmed later
- * with a submit button, use a checkbox instead.
- *
- * ```html
- * <tes-switch label="Email notifications" [(checked)]="notifications" />
- * ```
- */
+// For settings applied immediately. Use a checkbox inside forms.
 @Component({
   selector: 'tes-switch',
   templateUrl: './switch.html',

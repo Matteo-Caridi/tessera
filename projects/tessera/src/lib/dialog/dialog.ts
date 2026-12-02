@@ -10,19 +10,7 @@ import {
 } from '@angular/core';
 import { uniqueId } from '../shared/id';
 
-/**
- * A modal dialog built on the native `<dialog>` element: the browser traps
- * focus, makes the rest of the page inert, closes on Escape and returns
- * focus to the control that opened it.
- *
- * ```html
- * <tes-dialog heading="Delete project?" [(open)]="confirming">
- *   <p>The project and its 12 files will be removed. This cannot be undone.</p>
- *   <button tes-button tesDialogAction (click)="confirming.set(false)">Keep project</button>
- *   <button tes-button tesDialogAction variant="danger" (click)="delete()">Delete project</button>
- * </tes-dialog>
- * ```
- */
+// Native <dialog>: focus trap, Escape and focus restore come from the browser.
 @Component({
   selector: 'tes-dialog',
   templateUrl: './dialog.html',
@@ -32,7 +20,6 @@ import { uniqueId } from '../shared/id';
 export class Dialog {
   readonly heading = input.required<string>();
   readonly open = model(false);
-  /** Clicking outside the panel closes the dialog. Turn off for forms that would lose input. */
   readonly closeOnBackdrop = input(true, { transform: booleanAttribute });
 
   protected readonly headingId = uniqueId('tes-dialog-heading');
@@ -46,7 +33,6 @@ export class Dialog {
     });
   }
 
-  /** Fired by Escape and by `close()`: keeps `open` in sync. */
   protected handleClose(): void {
     this.open.set(false);
   }

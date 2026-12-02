@@ -13,15 +13,6 @@ import { uniqueId } from '../shared/id';
 
 export type TextFieldType = 'text' | 'email' | 'password' | 'search' | 'tel' | 'url' | 'number';
 
-/**
- * A labelled text input with an optional hint and error message.
- * The label is always visible: placeholders are not labels.
- *
- * ```html
- * <tes-text-field label="Email" type="email" autocomplete="email" [(value)]="email" />
- * <tes-text-field label="City" formControlName="city" [error]="cityError()" />
- * ```
- */
 @Component({
   selector: 'tes-text-field',
   templateUrl: './text-field.html',
@@ -33,7 +24,6 @@ export type TextFieldType = 'text' | 'email' | 'password' | 'search' | 'tel' | '
 export class TextField implements ControlValueAccessor {
   readonly label = input.required<string>();
   readonly hint = input<string>();
-  /** When set, the field is marked invalid and the message is announced. */
   readonly error = input<string | null>();
   readonly type = input<TextFieldType>('text');
   readonly placeholder = input<string>('');

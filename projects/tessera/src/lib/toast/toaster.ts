@@ -2,10 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Toast, ToastService } from './toast.service';
 
-/**
- * Renders the toasts. Two live regions are always in the page, so screen
- * readers announce each message: errors interrupt, everything else waits.
- */
+// Two live regions: errors are announced right away (alert), the rest politely (status).
 @Component({
   selector: 'tes-toaster',
   imports: [NgTemplateOutlet],

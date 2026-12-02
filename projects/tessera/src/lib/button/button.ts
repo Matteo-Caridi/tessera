@@ -12,14 +12,6 @@ import {
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'md' | 'sm';
 
-/**
- * Applied to a native `<button>` or `<a>`, so the element keeps its own
- * semantics, keyboard behaviour and form submission.
- *
- * ```html
- * <button tes-button variant="primary" (click)="save()">Save changes</button>
- * ```
- */
 @Component({
   selector: 'button[tes-button], a[tes-button]',
   templateUrl: './button.html',
@@ -35,7 +27,7 @@ export type ButtonSize = 'md' | 'sm';
 export class Button {
   readonly variant = input<ButtonVariant>('secondary');
   readonly size = input<ButtonSize>('md');
-  /** Keeps the button focusable and announced, but ignores clicks until the work is done. */
+  // stays focusable while loading, clicks are ignored
   readonly loading = input(false, { transform: booleanAttribute });
   readonly block = input(false, { transform: booleanAttribute });
 
@@ -49,7 +41,7 @@ export class Button {
   );
 
   constructor() {
-    // Capture phase: runs before any (click) handler the consumer binds on the same element.
+    // capture phase, so it runs before the consumer's (click)
     const element: HTMLElement = inject(ElementRef).nativeElement;
     const block = (event: Event) => {
       if (this.loading()) {
