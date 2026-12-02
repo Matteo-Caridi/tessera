@@ -1,0 +1,22 @@
+<div class="tes-checkbox__row">
+  <input
+    type="checkbox"
+    class="tes-checkbox__input"
+    [id]="id"
+    [checked]="checked()"
+    [indeterminate]="indeterminate()"
+    [required]="required()"
+    [disabled]="isDisabled()"
+    [attr.aria-invalid]="error() ? true : null"
+    [attr.aria-describedby]="describedBy()"
+    (change)="handleChange($event)"
+    (blur)="onTouched()"
+  />
+  <label class="tes-checkbox__label" [for]="id">{{ label() }}</label>
+</div>
+@if (description()) {
+  <p class="tes-checkbox__description" [id]="id + '-description'">{{ description() }}</p>
+}
+@if (error()) {
+  <p class="tes-checkbox__error" [id]="id + '-error'" role="alert">{{ error() }}</p>
+}

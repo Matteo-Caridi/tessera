@@ -1,0 +1,97 @@
+@use '../../styles/focus';
+
+:host {
+  display: block;
+  color: var(--tes-color-text);
+}
+
+.tes-checkbox__row {
+  display: flex;
+  align-items: center;
+  gap: var(--tes-space-3);
+  min-height: var(--tes-size-control);
+}
+
+.tes-checkbox__input {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  border: 2px solid var(--tes-color-border-strong);
+  border-radius: var(--tes-radius-sm);
+  background: var(--tes-color-surface);
+  cursor: pointer;
+
+  // the input itself is small, the label extends the click area
+  &::before {
+    content: '';
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--tes-color-text-on-accent);
+    transform: scale(0);
+  }
+
+  &:checked,
+  &:indeterminate {
+    border-color: var(--tes-color-accent);
+    background: var(--tes-color-accent);
+
+    &::before {
+      transform: scale(1);
+    }
+  }
+
+  &:checked::before {
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  }
+
+  &:indeterminate::before {
+    height: 2px;
+  }
+
+  &:focus-visible {
+    @include focus.ring;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+
+    + .tes-checkbox__label {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--tes-color-danger);
+  }
+}
+
+.tes-checkbox__label {
+  padding: var(--tes-space-2) 0;
+  cursor: pointer;
+}
+
+.tes-checkbox__description,
+.tes-checkbox__error {
+  margin: 0 0 0 calc(1.25rem + var(--tes-space-3));
+  font-size: var(--tes-font-size-sm);
+}
+
+.tes-checkbox__description {
+  color: var(--tes-color-text-muted);
+}
+
+.tes-checkbox__error {
+  color: var(--tes-color-danger);
+}
+
+@media (forced-colors: active) {
+  .tes-checkbox__input::before {
+    background: CanvasText;
+  }
+}
