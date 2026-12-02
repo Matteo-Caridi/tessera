@@ -1,0 +1,63 @@
+<label class="tes-select__label" [for]="id">
+  {{ label() }}
+  @if (required()) {
+    <span class="tes-select__required" aria-hidden="true">*</span>
+  }
+</label>
+@if (hint()) {
+  <p class="tes-select__hint" [id]="id + '-hint'">{{ hint() }}</p>
+}
+<div class="tes-select__field">
+  <input
+    #field
+    class="tes-select__input"
+    role="combobox"
+    autocomplete="off"
+    aria-autocomplete="list"
+    [id]="id"
+    [value]="inputText()"
+    [placeholder]="placeholder()"
+    [required]="required()"
+    [disabled]="isDisabled()"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="listId"
+    [attr.aria-activedescendant]="activeId()"
+    [attr.aria-invalid]="error() ? true : null"
+    [attr.aria-describedby]="describedBy()"
+    (click)="openList()"
+    (focus)="field.select()"
+    (input)="handleInput($event)"
+    (keydown)="handleKeydown($event)"
+  />
+  <span class="tes-select__chevron" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+  </span>
+  <div class="tes-select__popup" [hidden]="!open()">
+    <ul #list class="tes-select__list" role="listbox" [id]="listId" [attr.aria-label]="label()" [hidden]="!filtered().length">
+      @for (option of filtered(); track option.value; let i = $index) {
+        <li
+          class="tes-select__option"
+          role="option"
+          [id]="id + '-option-' + i"
+          [class.tes-select__option--active]="i === activeIndex()"
+          [attr.aria-selected]="option.value === value()"
+          [attr.aria-disabled]="option.disabled || null"
+          (mousedown)="$event.preventDefault()"
+          (click)="pick(option)"
+          (mousemove)="!option.disabled && activeIndex.set(i)"
+        >
+          {{ option.label }}
+          @if (option.value === value()) {
+            <svg class="tes-select__check" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          }
+        </li>
+      }
+    </ul>
+    @if (!filtered().length) {
+      <p class="tes-select__empty" role="status">{{ noResults() }}</p>
+    }
+  </div>
+</div>
+@if (error()) {
+  <p class="tes-select__error" [id]="id + '-error'" role="alert">{{ error() }}</p>
+}
