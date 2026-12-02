@@ -1,0 +1,23 @@
+// Tessera design tokens. Include once in the application's global styles:
+//   @use 'ngx-tessera/styles/tokens';
+// The theme follows the operating system unless the page sets
+// data-theme="light" or data-theme="dark" on <html>.
+@use 'tokens.generated' as tokens;
+
+:root {
+  @include tokens.primitives;
+  @include tokens.light;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    @include tokens.dark;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  @include tokens.dark;
+  color-scheme: dark;
+}

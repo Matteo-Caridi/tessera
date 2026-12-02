@@ -1,0 +1,5 @@
+// Shared focus ring: visible on keyboard focus only, 3:1 against every surface.
+@mixin ring {
+  outline: 2px solid var(--tes-color-focus);
+  outline-offset: 2px;
+}

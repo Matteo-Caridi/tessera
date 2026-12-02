@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Introduction" />
+
+# Tessera
+
+Accessible Angular components built on design tokens. Each component is a small, finished piece: it works with the keyboard, announces itself to screen readers, meets WCAG 2.2 AA contrast in light and dark mode, and respects reduced motion and Windows high contrast.
+
+## Principles
+
+| Principle | In practice |
+| --- | --- |
+| Native first | The button is a `<button>`, the dialog is a `<dialog>`. The browser already handles focus, forms and keyboard; the components add design, not behaviour that fights it. |
+| Labels are visible | Every field has a label above it. Placeholders are examples, never labels. |
+| Errors say what to do | "Enter an email address like name@example.com", not "Invalid input". |
+| Tokens, not values | Components read semantic tokens (`--tes-color-accent`), never raw colours, so a theme changes in one place. |
+| Signals all the way | Inputs with `input()`, two-way bindings with `model()`, `OnPush` everywhere. |
+
+## Tokens
+
+Tokens live in `tokens/*.tokens.json`, in the W3C Design Tokens format that design tools can import. A script turns them into CSS custom properties, and a test fails the build if a text colour drops below 4.5:1 or an outline below 3:1 against its background, in either theme.
+
+Primitives are named after mosaic materials (stone, lapis, malachite, ochre, cinnabar). Components never use them: they read the semantic layer (canvas, surface, text, accent, danger), which is remapped for dark mode.
+
+## Theme
+
+The theme follows the operating system. To force one, set `data-theme="light"` or `data-theme="dark"` on `<html>`. Use the toolbar above to switch theme in these pages.

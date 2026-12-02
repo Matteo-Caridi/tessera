@@ -1,0 +1,100 @@
+// Generated from tokens/*.tokens.json by `npm run tokens`. Do not edit by hand.
+
+@mixin primitives {
+  --tes-stone-0: #ffffff;
+  --tes-stone-50: #f6f5f2;
+  --tes-stone-100: #ecebe6;
+  --tes-stone-200: #dcdad3;
+  --tes-stone-400: #a19e95;
+  --tes-stone-600: #6b6860;
+  --tes-stone-700: #4f4c46;
+  --tes-stone-800: #2e2c29;
+  --tes-stone-900: #1f1e1c;
+  --tes-stone-950: #151413;
+  --tes-lapis-100: #e4ebfb;
+  --tes-lapis-300: #9db6f2;
+  --tes-lapis-400: #7598ec;
+  --tes-lapis-600: #2f5bd3;
+  --tes-lapis-700: #2449b0;
+  --tes-lapis-900: #16285e;
+  --tes-malachite-100: #dcf3e8;
+  --tes-malachite-300: #6fd3a6;
+  --tes-malachite-700: #14704a;
+  --tes-malachite-900: #0d3b28;
+  --tes-ochre-100: #fbefd2;
+  --tes-ochre-300: #f0c25c;
+  --tes-ochre-700: #8a5a00;
+  --tes-ochre-900: #45300a;
+  --tes-cinnabar-100: #fbe3df;
+  --tes-cinnabar-300: #ff9c8f;
+  --tes-cinnabar-700: #b3261e;
+  --tes-cinnabar-900: #4e1612;
+  --tes-font-family-sans: system-ui, -apple-system, "Segoe UI", "Roboto", "Helvetica Neue", "Arial", sans-serif;
+  --tes-font-family-mono: ui-monospace, "SFMono-Regular", "Menlo", "Consolas", monospace;
+  --tes-font-size-sm: 0.875rem;
+  --tes-font-size-md: 1rem;
+  --tes-font-size-lg: 1.25rem;
+  --tes-font-size-xl: 1.5rem;
+  --tes-font-weight-regular: 400;
+  --tes-font-weight-medium: 500;
+  --tes-font-weight-bold: 650;
+  --tes-space-1: 0.25rem;
+  --tes-space-2: 0.5rem;
+  --tes-space-3: 0.75rem;
+  --tes-space-4: 1rem;
+  --tes-space-6: 1.5rem;
+  --tes-space-8: 2rem;
+  --tes-radius-sm: 4px;
+  --tes-radius-md: 8px;
+  --tes-radius-lg: 14px;
+  --tes-radius-full: 999px;
+  --tes-size-control: 2.75rem;
+  --tes-size-control-sm: 2.25rem;
+  --tes-duration-fast: 120ms;
+  --tes-duration-base: 200ms;
+  --tes-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@mixin light {
+  --tes-color-canvas: var(--tes-stone-50);
+  --tes-color-surface: var(--tes-stone-0);
+  --tes-color-surface-hover: var(--tes-stone-100);
+  --tes-color-border: var(--tes-stone-200);
+  --tes-color-border-strong: var(--tes-stone-600);
+  --tes-color-text: var(--tes-stone-900);
+  --tes-color-text-muted: var(--tes-stone-600);
+  --tes-color-text-on-accent: var(--tes-stone-0);
+  --tes-color-accent: var(--tes-lapis-600);
+  --tes-color-accent-hover: var(--tes-lapis-700);
+  --tes-color-accent-subtle: var(--tes-lapis-100);
+  --tes-color-focus: var(--tes-lapis-600);
+  --tes-color-success: var(--tes-malachite-700);
+  --tes-color-success-subtle: var(--tes-malachite-100);
+  --tes-color-warning: var(--tes-ochre-700);
+  --tes-color-warning-subtle: var(--tes-ochre-100);
+  --tes-color-danger: var(--tes-cinnabar-700);
+  --tes-color-danger-subtle: var(--tes-cinnabar-100);
+  --tes-color-backdrop: #1f1e1c99;
+}
+
+@mixin dark {
+  --tes-color-canvas: var(--tes-stone-950);
+  --tes-color-surface: var(--tes-stone-900);
+  --tes-color-surface-hover: var(--tes-stone-800);
+  --tes-color-border: var(--tes-stone-800);
+  --tes-color-border-strong: var(--tes-stone-400);
+  --tes-color-text: var(--tes-stone-50);
+  --tes-color-text-muted: var(--tes-stone-400);
+  --tes-color-text-on-accent: var(--tes-stone-950);
+  --tes-color-accent: var(--tes-lapis-300);
+  --tes-color-accent-hover: var(--tes-lapis-400);
+  --tes-color-accent-subtle: var(--tes-lapis-900);
+  --tes-color-focus: var(--tes-lapis-300);
+  --tes-color-success: var(--tes-malachite-300);
+  --tes-color-success-subtle: var(--tes-malachite-900);
+  --tes-color-warning: var(--tes-ochre-300);
+  --tes-color-warning-subtle: var(--tes-ochre-900);
+  --tes-color-danger: var(--tes-cinnabar-300);
+  --tes-color-danger-subtle: var(--tes-cinnabar-900);
+  --tes-color-backdrop: #000000b3;
+}

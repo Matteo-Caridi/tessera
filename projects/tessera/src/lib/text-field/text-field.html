@@ -1,0 +1,26 @@
+<label class="tes-text-field__label" [for]="id">
+  {{ label() }}
+  @if (required()) {
+    <span class="tes-text-field__required" aria-hidden="true">*</span>
+  }
+</label>
+@if (hint()) {
+  <p class="tes-text-field__hint" [id]="hintId">{{ hint() }}</p>
+}
+<input
+  class="tes-text-field__input"
+  [id]="id"
+  [type]="type()"
+  [value]="value()"
+  [placeholder]="placeholder()"
+  [attr.autocomplete]="autocomplete()"
+  [required]="required()"
+  [disabled]="isDisabled()"
+  [attr.aria-invalid]="error() ? true : null"
+  [attr.aria-describedby]="describedBy()"
+  (input)="handleInput($event)"
+  (blur)="onTouched()"
+/>
+@if (error()) {
+  <p class="tes-text-field__error" [id]="errorId" role="alert">{{ error() }}</p>
+}

@@ -1,0 +1,9 @@
+// The canvas follows the theme tokens, so every story is seen on the
+// background it will live on.
+body {
+  margin: 0;
+  background: var(--tes-color-canvas);
+  color: var(--tes-color-text);
+  font-family: var(--tes-font-family-sans);
+  line-height: 1.5;
+}

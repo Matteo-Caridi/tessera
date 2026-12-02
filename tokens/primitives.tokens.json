@@ -1,0 +1,94 @@
+{
+  "$description": "Tessera primitives: the raw stone and glass of the mosaic. Components never read these directly.",
+  "color": {
+    "$type": "color",
+    "stone": {
+      "0": { "$value": "#ffffff" },
+      "50": { "$value": "#f6f5f2" },
+      "100": { "$value": "#ecebe6" },
+      "200": { "$value": "#dcdad3" },
+      "400": { "$value": "#a19e95" },
+      "600": { "$value": "#6b6860" },
+      "700": { "$value": "#4f4c46" },
+      "800": { "$value": "#2e2c29" },
+      "900": { "$value": "#1f1e1c" },
+      "950": { "$value": "#151413" }
+    },
+    "lapis": {
+      "100": { "$value": "#e4ebfb" },
+      "300": { "$value": "#9db6f2" },
+      "400": { "$value": "#7598ec" },
+      "600": { "$value": "#2f5bd3" },
+      "700": { "$value": "#2449b0" },
+      "900": { "$value": "#16285e" }
+    },
+    "malachite": {
+      "100": { "$value": "#dcf3e8" },
+      "300": { "$value": "#6fd3a6" },
+      "700": { "$value": "#14704a" },
+      "900": { "$value": "#0d3b28" }
+    },
+    "ochre": {
+      "100": { "$value": "#fbefd2" },
+      "300": { "$value": "#f0c25c" },
+      "700": { "$value": "#8a5a00" },
+      "900": { "$value": "#45300a" }
+    },
+    "cinnabar": {
+      "100": { "$value": "#fbe3df" },
+      "300": { "$value": "#ff9c8f" },
+      "700": { "$value": "#b3261e" },
+      "900": { "$value": "#4e1612" }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": { "$value": ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"] },
+      "mono": { "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"] }
+    },
+    "size": {
+      "$type": "dimension",
+      "sm": { "$value": { "value": 0.875, "unit": "rem" } },
+      "md": { "$value": { "value": 1, "unit": "rem" } },
+      "lg": { "$value": { "value": 1.25, "unit": "rem" } },
+      "xl": { "$value": { "value": 1.5, "unit": "rem" } }
+    },
+    "weight": {
+      "$type": "number",
+      "regular": { "$value": 400 },
+      "medium": { "$value": 500 },
+      "bold": { "$value": 650 }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "1": { "$value": { "value": 0.25, "unit": "rem" } },
+    "2": { "$value": { "value": 0.5, "unit": "rem" } },
+    "3": { "$value": { "value": 0.75, "unit": "rem" } },
+    "4": { "$value": { "value": 1, "unit": "rem" } },
+    "6": { "$value": { "value": 1.5, "unit": "rem" } },
+    "8": { "$value": { "value": 2, "unit": "rem" } }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": { "$value": { "value": 4, "unit": "px" } },
+    "md": { "$value": { "value": 8, "unit": "px" } },
+    "lg": { "$value": { "value": 14, "unit": "px" } },
+    "full": { "$value": { "value": 999, "unit": "px" } }
+  },
+  "size": {
+    "$type": "dimension",
+    "control": { "$value": { "value": 2.75, "unit": "rem" }, "$description": "44px: the minimum touch target" },
+    "control-sm": { "$value": { "value": 2.25, "unit": "rem" } }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": { "$value": { "value": 120, "unit": "ms" } },
+    "base": { "$value": { "value": 200, "unit": "ms" } }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "standard": { "$value": [0.2, 0, 0, 1] }
+  }
+}

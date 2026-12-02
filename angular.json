@@ -1,0 +1,73 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm"
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "tessera": {
+      "projectType": "library",
+      "root": "projects/tessera",
+      "sourceRoot": "projects/tessera",
+      "prefix": "tes",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "projects/tessera/tsconfig.lib.json",
+            "assets": [
+              {
+                "input": "projects/tessera/src/styles",
+                "glob": "*.scss",
+                "output": "styles"
+              }
+            ]
+          },
+          "configurations": {
+            "production": {},
+            "development": {
+              "compilationMode": "full",
+              "declarationMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/tessera/tsconfig.spec.json"
+          }
+        },
+        "storybook": {
+          "builder": "@storybook/angular:start-storybook",
+          "options": {
+            "configDir": "projects/tessera/.storybook",
+            "browserTarget": "tessera:build",
+            "compodoc": false,
+            "experimentalZoneless": true,
+            "styles": [
+              "projects/tessera/src/styles/tokens.scss",
+              "projects/tessera/.storybook/storybook.scss"
+            ],
+            "port": 6006
+          }
+        },
+        "build-storybook": {
+          "builder": "@storybook/angular:build-storybook",
+          "options": {
+            "configDir": "projects/tessera/.storybook",
+            "browserTarget": "tessera:build",
+            "compodoc": false,
+            "experimentalZoneless": true,
+            "styles": [
+              "projects/tessera/src/styles/tokens.scss",
+              "projects/tessera/.storybook/storybook.scss"
+            ],
+            "outputDir": "dist/storybook"
+          }
+        }
+      }
+    }
+  }
+}

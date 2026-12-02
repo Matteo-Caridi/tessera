@@ -1,0 +1,25 @@
+{
+  "$description": "Semantic tokens, light mode. Components read only these.",
+  "color": {
+    "$type": "color",
+    "canvas": { "$value": "{color.stone.50}", "$description": "Page background" },
+    "surface": { "$value": "{color.stone.0}", "$description": "Cards, fields, dialogs" },
+    "surface-hover": { "$value": "{color.stone.100}" },
+    "border": { "$value": "{color.stone.200}", "$description": "Dividers" },
+    "border-strong": { "$value": "{color.stone.600}", "$description": "Control outlines, 3:1 against surface" },
+    "text": { "$value": "{color.stone.900}" },
+    "text-muted": { "$value": "{color.stone.600}" },
+    "text-on-accent": { "$value": "{color.stone.0}" },
+    "accent": { "$value": "{color.lapis.600}", "$description": "Primary actions and selection" },
+    "accent-hover": { "$value": "{color.lapis.700}" },
+    "accent-subtle": { "$value": "{color.lapis.100}" },
+    "focus": { "$value": "{color.lapis.600}", "$description": "Focus ring" },
+    "success": { "$value": "{color.malachite.700}" },
+    "success-subtle": { "$value": "{color.malachite.100}" },
+    "warning": { "$value": "{color.ochre.700}" },
+    "warning-subtle": { "$value": "{color.ochre.100}" },
+    "danger": { "$value": "{color.cinnabar.700}" },
+    "danger-subtle": { "$value": "{color.cinnabar.100}" },
+    "backdrop": { "$value": "#1f1e1c99", "$description": "Behind dialogs" }
+  }
+}

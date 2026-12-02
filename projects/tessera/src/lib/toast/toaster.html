@@ -1,0 +1,24 @@
+<ng-template #item let-toast>
+  <div class="tes-toast" [class]="'tes-toast--' + toast.tone">
+    <p class="tes-toast__message">{{ toast.message }}</p>
+    @if (toast.action) {
+      <button type="button" class="tes-toast__action" (click)="runAction(toast)">{{ toast.action.label }}</button>
+    }
+    <button type="button" class="tes-toast__close" aria-label="Dismiss" (click)="service.dismiss(toast.id)">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+</ng-template>
+
+<div class="tes-toaster__region" role="alert" aria-atomic="false">
+  @for (toast of urgent(); track toast.id) {
+    <ng-container *ngTemplateOutlet="item; context: { $implicit: toast }" />
+  }
+</div>
+<div class="tes-toaster__region" role="status" aria-atomic="false">
+  @for (toast of polite(); track toast.id) {
+    <ng-container *ngTemplateOutlet="item; context: { $implicit: toast }" />
+  }
+</div>

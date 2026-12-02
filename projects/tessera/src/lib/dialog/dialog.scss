@@ -1,0 +1,91 @@
+@use '../../styles/focus';
+
+.tes-dialog {
+  width: min(32rem, calc(100vw - 2 * var(--tes-space-4)));
+  max-height: calc(100dvh - 2 * var(--tes-space-4));
+  padding: 0;
+  border: 1px solid var(--tes-color-border);
+  border-radius: var(--tes-radius-lg);
+  background: var(--tes-color-surface);
+  color: var(--tes-color-text);
+
+  &::backdrop {
+    background: var(--tes-color-backdrop);
+  }
+
+  &[open] {
+    animation: tes-dialog-in var(--tes-duration-base) var(--tes-easing-standard);
+  }
+}
+
+.tes-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tes-space-4);
+  padding: var(--tes-space-6);
+}
+
+.tes-dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--tes-space-4);
+}
+
+.tes-dialog__heading {
+  margin: 0;
+  font-size: var(--tes-font-size-lg);
+  font-weight: var(--tes-font-weight-bold);
+  line-height: 1.3;
+}
+
+.tes-dialog__close {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--tes-size-control);
+  height: var(--tes-size-control);
+  margin: calc(-1 * var(--tes-space-3)) calc(-1 * var(--tes-space-3)) 0 0;
+  border: 0;
+  border-radius: var(--tes-radius-md);
+  background: none;
+  color: var(--tes-color-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--tes-color-surface-hover);
+    color: var(--tes-color-text);
+  }
+
+  &:focus-visible {
+    @include focus.ring;
+  }
+}
+
+.tes-dialog__body {
+  line-height: 1.5;
+}
+
+.tes-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--tes-space-2);
+
+  &:empty {
+    display: none;
+  }
+}
+
+@keyframes tes-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tes-dialog[open] {
+    animation: none;
+  }
+}

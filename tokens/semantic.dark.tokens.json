@@ -1,0 +1,25 @@
+{
+  "$description": "Semantic tokens, dark mode. Same names as light mode.",
+  "color": {
+    "$type": "color",
+    "canvas": { "$value": "{color.stone.950}" },
+    "surface": { "$value": "{color.stone.900}" },
+    "surface-hover": { "$value": "{color.stone.800}" },
+    "border": { "$value": "{color.stone.800}" },
+    "border-strong": { "$value": "{color.stone.400}" },
+    "text": { "$value": "{color.stone.50}" },
+    "text-muted": { "$value": "{color.stone.400}" },
+    "text-on-accent": { "$value": "{color.stone.950}" },
+    "accent": { "$value": "{color.lapis.300}" },
+    "accent-hover": { "$value": "{color.lapis.400}" },
+    "accent-subtle": { "$value": "{color.lapis.900}" },
+    "focus": { "$value": "{color.lapis.300}" },
+    "success": { "$value": "{color.malachite.300}" },
+    "success-subtle": { "$value": "{color.malachite.900}" },
+    "warning": { "$value": "{color.ochre.300}" },
+    "warning-subtle": { "$value": "{color.ochre.900}" },
+    "danger": { "$value": "{color.cinnabar.300}" },
+    "danger-subtle": { "$value": "{color.cinnabar.900}" },
+    "backdrop": { "$value": "#000000b3" }
+  }
+}

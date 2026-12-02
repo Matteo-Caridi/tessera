@@ -1,0 +1,19 @@
+{
+  "name": "ngx-tessera",
+  "version": "0.1.0",
+  "description": "Accessible Angular components built on design tokens, Signals and standalone components.",
+  "license": "MIT",
+  "author": "Matteo Caridi",
+  "repository": { "type": "git", "url": "https://github.com/Matteo-Caridi/tessera" },
+  "keywords": ["angular", "components", "design-system", "design-tokens", "accessibility"],
+  "peerDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0"
+  },
+  "sideEffects": ["*.scss"],
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./styles/*": "./styles/*"
+  }
+}

@@ -1,0 +1,59 @@
+@use '../../styles/focus';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tes-space-1);
+  color: var(--tes-color-text);
+}
+
+.tes-text-field__label {
+  font-weight: var(--tes-font-weight-medium);
+}
+
+.tes-text-field__required {
+  margin-inline-start: var(--tes-space-1);
+  color: var(--tes-color-danger);
+}
+
+.tes-text-field__hint,
+.tes-text-field__error {
+  margin: 0;
+  font-size: var(--tes-font-size-sm);
+}
+
+.tes-text-field__hint {
+  color: var(--tes-color-text-muted);
+}
+
+.tes-text-field__error {
+  color: var(--tes-color-danger);
+}
+
+.tes-text-field__input {
+  min-height: var(--tes-size-control);
+  padding: 0 var(--tes-space-3);
+  border: 1px solid var(--tes-color-border-strong);
+  border-radius: var(--tes-radius-md);
+  background: var(--tes-color-surface);
+  color: inherit;
+  font: inherit;
+
+  &::placeholder {
+    color: var(--tes-color-text-muted);
+  }
+
+  &:focus-visible {
+    @include focus.ring;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+:host(.tes-text-field--invalid) .tes-text-field__input {
+  border-color: var(--tes-color-danger);
+  box-shadow: inset 0 0 0 1px var(--tes-color-danger);
+}

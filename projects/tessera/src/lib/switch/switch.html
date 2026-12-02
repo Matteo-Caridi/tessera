@@ -1,0 +1,18 @@
+<button
+  type="button"
+  role="switch"
+  class="tes-switch__control"
+  [id]="id"
+  [attr.aria-checked]="checked()"
+  [attr.aria-describedby]="description() ? descriptionId : null"
+  [disabled]="isDisabled()"
+  (click)="toggle()"
+>
+  <span class="tes-switch__track" aria-hidden="true"><span class="tes-switch__thumb"></span></span>
+  <span class="tes-switch__text">
+    <span class="tes-switch__label">{{ label() }}</span>
+    @if (description()) {
+      <span class="tes-switch__description" [id]="descriptionId">{{ description() }}</span>
+    }
+  </span>
+</button>
