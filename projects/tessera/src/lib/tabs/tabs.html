@@ -1,0 +1,23 @@
+<div class="tes-tabs__list" role="tablist" [attr.aria-label]="label()" (keydown)="handleKeydown($event)">
+  @for (tab of tabs(); track tab; let i = $index) {
+    <button
+      #tabButton
+      type="button"
+      role="tab"
+      class="tes-tabs__tab"
+      [id]="id + '-tab-' + i"
+      [attr.aria-selected]="i === selectedIndex()"
+      [attr.aria-controls]="id + '-panel'"
+      [attr.tabindex]="i === selectedIndex() ? 0 : -1"
+      [disabled]="tab.disabled()"
+      (click)="select(i)"
+    >
+      {{ tab.label() }}
+    </button>
+  }
+</div>
+@if (current(); as tab) {
+  <div class="tes-tabs__panel" role="tabpanel" tabindex="0" [id]="id + '-panel'" [attr.aria-labelledby]="id + '-tab-' + selectedIndex()">
+    <ng-container [ngTemplateOutlet]="tab.content()" />
+  </div>
+}
